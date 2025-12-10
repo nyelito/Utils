@@ -1,0 +1,11 @@
+
+function setproxy() {
+    local ip=$(ifconfig en0 | grep "inet " | awk '{print $2}')
+    local port=8888
+    adb shell settings put global http_proxy "$ip:$port"
+    echo "Proxy set to $ip:$port"
+}
+function clearproxy() {
+    adb shell settings put global http_proxy :0
+    echo "Proxy cleared"
+}
